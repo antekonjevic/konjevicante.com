@@ -1,0 +1,1420 @@
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Theme ---------- */
+
+:root {
+  --text: #16181d;
+  --muted: #646a76;
+  --faint: #9aa0aa;
+  --rule: #e4e6ea;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --chip: #eef0f4;
+  --accent: #1f5a94;
+  --accent-solid: #1f4e79;
+  --accent-soft: rgb(31 90 148 / 0.1);
+  --dev: #a3620a;
+  --dev-dot: #e0a028;
+  --done: #1a7f37;
+  --done-dot: #2da44e;
+  --glow-1: rgb(56 120 210 / 0.16);
+  --glow-2: rgb(20 170 160 / 0.1);
+  --grid-dot: rgb(22 24 29 / 0.07);
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -12px rgb(16 24 40 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(16 24 40 / 0.05), 0 18px 40px -18px rgb(16 24 40 / 0.28);
+  --backdrop: rgb(10 12 16 / 0.6);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --max-width: 860px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --text: #e9eaec;
+  --muted: #9ba1ab;
+  --faint: #6b717b;
+  --rule: #2a2d33;
+  --bg: #101114;
+  --surface: #17191d;
+  --surface-2: #1d2025;
+  --chip: #23262c;
+  --accent: #8ab8ec;
+  --accent-solid: #2f6aa3;
+  --accent-soft: rgb(138 184 236 / 0.12);
+  --dev: #e3b341;
+  --dev-dot: #d29922;
+  --done: #56d364;
+  --done-dot: #3fb950;
+  --glow-1: rgb(60 120 220 / 0.22);
+  --glow-2: rgb(20 170 160 / 0.12);
+  --grid-dot: rgb(255 255 255 / 0.05);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 44px -18px rgb(0 0 0 / 0.7);
+  --backdrop: rgb(0 0 0 / 0.72);
+  color-scheme: dark;
+}
+
+/* Show one of two elements depending on the theme (icons, light/dark screenshots). */
+:root:not([data-theme="dark"]) .only-dark,
+:root[data-theme="dark"] .only-light {
+  display: none;
+}
+
+/* ---------- Base ---------- */
+
+html {
+  font-size: 16px;
+  background: var(--bg);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Soft colour glow at the top of the page, and a dot grid that fades out below it. */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  inset: -12rem -10% auto;
+  height: 46rem;
+  background:
+    radial-gradient(38% 45% at 22% 38%, var(--glow-1), transparent 70%),
+    radial-gradient(32% 40% at 78% 26%, var(--glow-2), transparent 70%);
+  filter: blur(30px);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+body::after {
+  inset: 0 0 auto;
+  height: 38rem;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(3%, 2rem, 0) scale(1.06);
+  }
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.icon {
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+}
+
+.muted-small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 8vw, 5rem);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+button {
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  padding: 0.4rem 0.85rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+button:hover {
+  border-color: var(--faint);
+}
+
+/* ---------- Top bar ---------- */
+
+/* Transparent, so the glow and dot grid run behind it. It scrolls away with the page. */
+.topbar {
+  position: relative;
+  z-index: 20;
+}
+
+.topbar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.7rem clamp(1rem, 4vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+}
+
+.brand:hover {
+  color: var(--text);
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #2f6aa3, #1f4e79 60%, #173b5c);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 4px 12px -4px rgb(31 78 121 / 0.6);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.brand:hover .monogram {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.brand-name {
+  animation: fade-in 0.3s ease both;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Language switch: the highlight is its own element, so it can slide between options. */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.segmented a {
+  position: relative;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.segmented a:hover,
+.segmented a.is-current {
+  color: var(--text);
+}
+
+.seg-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--chip);
+  view-transition-name: lang-pill;
+}
+
+.seg-label {
+  position: relative;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  color: var(--text);
+}
+
+.icon-button svg {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.icon-button:hover svg {
+  transform: rotate(-20deg);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  margin-bottom: 2.25rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.hero h1 {
+  background: linear-gradient(110deg, var(--text) 35%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+
+.hero .title {
+  font-size: 1.125rem;
+  color: var(--muted);
+  margin: 0.4rem 0 1.25rem;
+}
+
+.contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  padding: 0.3rem 0.7rem 0.3rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  transition: color 0.15s, border-color 0.15s, transform 0.2s var(--ease-out);
+}
+
+a.chip:hover {
+  color: var(--text);
+  border-color: var(--faint);
+  transform: translateY(-1px);
+}
+
+.contact-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Experience / Hobby projects switch ---------- */
+
+.views {
+  display: flex;
+  gap: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+
+.view-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.view-link:hover,
+.view-link.is-current {
+  color: var(--text);
+}
+
+.tab-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  view-transition-name: tab-indicator;
+}
+
+.count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--chip);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.view-link.is-current .count {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.view {
+  margin-bottom: 3.5rem;
+}
+
+/* ---------- Entrance animations (first load and page changes) ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero > *,
+.views {
+  animation: fade-up 0.6s var(--ease-out) both;
+}
+
+.hero > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.hero > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.views {
+  animation-delay: 0.15s;
+}
+
+/* ---------- Experience timeline ---------- */
+
+.timeline {
+  list-style: none;
+  position: relative;
+}
+
+/* The rail through the dots. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 1.1rem;
+  bottom: 1.1rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--rule) 30%, var(--rule) 85%, transparent);
+}
+
+.role {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.65rem 1fr;
+  gap: 1.1rem;
+  animation: fade-up 0.55s var(--ease-out) both;
+  animation-delay: calc(0.2s + var(--i, 0) * 0.04s);
+}
+
+.role-dot {
+  position: relative;
+  top: 1.05rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--faint);
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease-out);
+}
+
+.role:first-child .role-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.role-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding: 0.65rem 0.85rem;
+  margin-left: -0.85rem;
+  border-radius: 10px;
+  transition: background-color 0.2s;
+}
+
+.role:hover .role-body {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+.role:hover .role-dot {
+  border-color: var(--accent);
+  transform: scale(1.15);
+}
+
+.role-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+}
+
+.role-title {
+  font-weight: 600;
+}
+
+.role-company {
+  color: var(--muted);
+}
+
+.role-when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+  line-height: 1.45;
+}
+
+.date {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.role-duration {
+  font-size: 0.75rem;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* ---------- Project list ---------- */
+
+.section-intro {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex: none;
+}
+
+.status-development .dot {
+  background: var(--dev-dot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dev-dot) 22%, transparent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.status-completed .dot {
+  background: var(--done-dot);
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--dev-dot) 8%, transparent);
+  }
+}
+
+/* A project's name carries a view-transition-name, so it glides between the overview and
+   the project page. It sits on an inline box around the text, not the heading, so the
+   two boxes match and the row's click overlay isn't trapped in its stacking context. */
+.vt-title {
+  display: inline-block;
+}
+
+/* Filters: status and main technology. */
+.filters {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  color: var(--muted);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s, opacity 0.15s, transform 0.2s var(--ease-out);
+}
+
+.filter-btn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--faint);
+}
+
+.filter-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.filter-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+  background: var(--accent-soft);
+}
+
+.filter-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.filter-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+
+.filter-btn[aria-pressed="true"] .filter-count {
+  color: inherit;
+}
+
+/* Project timeline: same rail and bullets as the experience list, newest first. */
+.project-timeline::before {
+  background: linear-gradient(to bottom, transparent, var(--rule) 6%, var(--rule) 94%, transparent);
+}
+
+/* Each item's height animates through a grid row, so the rows around it close up smoothly. */
+.project-item {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.project-item-inner {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.65rem 1fr;
+  gap: 1.1rem;
+}
+
+.intro .project-item {
+  animation: fade-up 0.55s var(--ease-out) both;
+  animation-delay: calc(0.2s + var(--i, 0) * 0.04s);
+}
+
+.project-enter-active {
+  transition: grid-template-rows 0.45s var(--ease-out), opacity 0.35s ease 0.1s, transform 0.45s var(--ease-out) 0.05s;
+}
+
+.project-leave-active {
+  transition: grid-template-rows 0.4s var(--ease-out) 0.08s, opacity 0.2s ease, transform 0.3s ease;
+}
+
+.project-enter-active .project-item-inner,
+.project-leave-active .project-item-inner {
+  overflow: hidden;
+}
+
+.project-enter-from,
+.project-leave-to {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateX(-0.75rem);
+}
+
+.project-dot {
+  top: 1.35rem;
+}
+
+.project-dot.status-development {
+  border-color: var(--dev-dot);
+}
+
+.project-dot.status-completed {
+  border-color: var(--done-dot);
+  background: var(--done-dot);
+}
+
+.project-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 0.85rem;
+  margin-left: -0.85rem;
+  border-radius: 12px;
+  transition: background-color 0.2s;
+}
+
+.project-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-row-title {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* The whole row opens the project. */
+.row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.row-link:focus-visible {
+  outline: none;
+}
+
+.row-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.project-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.5rem;
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.status-mark {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-mark.status-development {
+  color: var(--dev);
+}
+
+.status-mark.status-completed {
+  color: var(--done);
+}
+
+.meta-sep {
+  color: var(--faint);
+}
+
+.project-row-meta time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.project-row-tagline {
+  margin-top: 0.4rem;
+  color: color-mix(in srgb, var(--text) 88%, var(--muted));
+}
+
+.project-thumb {
+  flex: none;
+  width: 9.5rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--chip);
+  transition: border-color 0.2s, box-shadow 0.25s var(--ease-out);
+}
+
+.project-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.thumb-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--faint);
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--rule) 55%, transparent) 6px 7px);
+}
+
+.thumb-placeholder svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-item:hover .project-row {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+.project-item:hover .row-link {
+  color: var(--accent);
+}
+
+.project-item:hover .project-dot {
+  transform: scale(1.15);
+}
+
+.project-item:hover .project-thumb {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
+  box-shadow: var(--shadow);
+}
+
+.project-item:hover .project-thumb img {
+  transform: scale(1.04);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status.status-development {
+  color: var(--dev);
+}
+
+.status.status-completed {
+  color: var(--done);
+}
+
+.version {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.stack li {
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--chip);
+  border-radius: 6px;
+  padding: 0.1rem 0.55rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.repo-link {
+  font-weight: 500;
+}
+
+.live-link {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.live-link .icon {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.live-link:hover .icon {
+  transform: translate(1px, -1px);
+}
+
+/* On a project's own page, the live link is the main action. */
+.project-header .live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #fff;
+  background: var(--accent-solid);
+  border-radius: 9px;
+  padding: 0.45rem 0.95rem;
+  box-shadow: 0 6px 16px -8px var(--accent-solid);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.project-header .live-link:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -10px var(--accent-solid);
+}
+
+.project-header .project-links {
+  align-items: center;
+}
+
+.repo-link:hover .icon {
+  transform: translate(1px, -1px);
+}
+
+.repo-link .icon {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.all-repos {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ---------- Project page ---------- */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.back-link:hover .arrow {
+  transform: translateX(-3px);
+}
+
+.project-header {
+  margin-bottom: 3rem;
+}
+
+.project-header h1 {
+  margin-bottom: 0.6rem;
+}
+
+.project-header > :not(h1) {
+  animation: fade-up 0.55s var(--ease-out) both;
+  animation-delay: 0.08s;
+}
+
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin: 1.1rem 0 0.9rem;
+  max-width: 44rem;
+}
+
+.project-section {
+  margin-bottom: 3rem;
+  animation: fade-up 0.55s var(--ease-out) both;
+  animation-delay: 0.14s;
+}
+
+.section-heading {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.prose {
+  max-width: 44rem;
+}
+
+.prose p + p {
+  margin-top: 1rem;
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.62em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.55;
+  transform: rotate(45deg);
+}
+
+/* ---------- Gallery ---------- */
+
+.gallery {
+  list-style: none;
+}
+
+.gallery-item {
+  display: block;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  line-height: 0;
+  cursor: zoom-in;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-portrait {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Room for the hover lift and shadow, inside the scroller. */
+  padding: 0.5rem 0.25rem 1.25rem;
+  margin: -0.5rem -0.25rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+  mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}
+
+.gallery-portrait li {
+  flex: 0 0 auto;
+  width: clamp(150px, 28vw, 210px);
+  scroll-snap-align: start;
+}
+
+.gallery-portrait li:last-child {
+  margin-right: 3rem;
+}
+
+/* Landscape images: the first one full width, the rest in a grid below it. */
+.gallery-landscape {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 0.85rem;
+}
+
+.gallery-landscape li:first-child {
+  grid-column: 1 / -1;
+}
+
+.gallery-landscape .gallery-item {
+  border-radius: 12px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  margin: auto;
+  max-width: min(96vw, 1200px);
+  max-height: 96vh;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.3s var(--ease-out),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.lightbox[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+
+.lightbox::backdrop {
+  background: transparent;
+  backdrop-filter: blur(0);
+  transition:
+    background-color 0.3s,
+    backdrop-filter 0.3s,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.lightbox[open]::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(8px);
+}
+
+@starting-style {
+  .lightbox[open]::backdrop {
+    background: transparent;
+    backdrop-filter: blur(0);
+  }
+}
+
+.lightbox-figure img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(96vh - 9rem);
+  border-radius: 10px;
+  animation: fade-in 0.25s ease both;
+}
+
+.lightbox figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.875rem;
+}
+
+.lightbox-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.lightbox-close {
+  margin-left: auto;
+}
+
+/* ---------- Previous / next project ---------- */
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.2rem;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+}
+
+.pager-link:hover {
+  color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
+}
+
+.pager-link:hover strong {
+  color: var(--accent);
+}
+
+.pager-link:hover .arrow {
+  transform: translateX(-3px);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+.pager-next:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Not found ---------- */
+
+.not-found {
+  min-height: 40vh;
+}
+
+.not-found p {
+  margin-top: 1rem;
+}
+
+.not-found a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+/* ---------- View transitions ---------- */
+
+/* Page changes: the old page fades out quickly, the new one fades up. */
+::view-transition-old(root) {
+  animation: 0.16s ease both vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 0.32s var(--ease-out) both vt-in;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Shared elements (a project's title, the tab underline, the language highlight) glide. */
+::view-transition-group(*) {
+  animation-duration: 0.38s;
+  animation-timing-function: var(--ease-out);
+}
+
+/* The top bar stays where it is during a page change... */
+.topbar {
+  view-transition-name: topbar;
+}
+
+/* ...unless it was scrolled out of view: then it fades in with the page, rather than
+   it and its language highlight sliding down from above. */
+.vt-bar-hidden .topbar,
+.vt-bar-hidden .topbar * {
+  view-transition-name: none !important;
+}
+
+::view-transition-old(topbar),
+::view-transition-new(topbar) {
+  animation: none;
+}
+
+/* Theme change: no crossfade, the new theme is revealed by a growing circle (set in JS). */
+.theme-transition::view-transition-old(root),
+.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-transition * {
+  view-transition-name: none !important;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 600px) {
+  .role-body {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .role-main {
+    flex-direction: column;
+  }
+
+  .role-when {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .role-duration::before {
+    content: "· ";
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .project-row {
+    gap: 0.9rem;
+  }
+
+  .project-thumb {
+    width: 4.75rem;
+    aspect-ratio: 1;
+  }
+
+  .pager {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  body::before,
+  body::after,
+  .topbar,
+  .views,
+  .pager {
+    display: none;
+  }
+
+  .hero h1 {
+    color: #000;
+    background: none;
+  }
+}

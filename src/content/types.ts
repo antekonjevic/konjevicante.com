@@ -6,7 +6,15 @@ export type Localized<T = string> = Record<Lang, T>
 
 export type ProjectStatus = 'development' | 'completed'
 
-export type StageKey = 'on_github' | 'not_on_github' | 'early' | 'active' | 'private' | 'live'
+export type StageKey =
+  | 'on_github'
+  | 'github_only'
+  | 'not_on_github'
+  | 'early'
+  | 'active'
+  | 'private'
+  | 'live'
+  | 'app_store'
 
 export interface Screenshot {
   /** Path under public/, e.g. /projects/dosecue/dashboard-light.jpg */

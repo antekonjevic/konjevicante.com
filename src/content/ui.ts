@@ -94,11 +94,13 @@ export const langNames: Localized = { en: 'English', hr: 'Hrvatski' }
 
 export const stages: Record<StageKey, Localized> = {
   on_github: { en: 'Released on GitHub', hr: 'Objavljeno na GitHubu' },
+  github_only: { en: 'On GitHub, not on the App Store', hr: 'Na GitHubu, nije na App Storeu' },
   not_on_github: { en: 'Not on GitHub yet', hr: 'Još nije na GitHubu' },
   early: { en: 'Early version', hr: 'Rana verzija' },
   active: { en: 'Usable, in active development', hr: 'Upotrebljivo, u aktivnom razvoju' },
   private: { en: 'Private for now', hr: 'Zasad privatno' },
   live: { en: 'Live, in active development', hr: 'Objavljeno, u aktivnom razvoju' },
+  app_store: { en: 'On the App Store', hr: 'Dostupno na App Storeu' },
 }
 
 const MONTHS: Localized<string[]> = {

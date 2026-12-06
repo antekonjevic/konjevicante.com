@@ -3,8 +3,8 @@ import type { Project } from '../types'
 export default {
   slug: "nook",
   name: "Nook",
-  status: "development",
-  stage: "early",
+  status: "completed",
+  stage: "on_github",
   version: "0.1.0",
   repo: "ce-new-tab-home-page",
   updated: "2026-11-27",

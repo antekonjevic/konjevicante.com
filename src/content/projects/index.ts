@@ -11,9 +11,11 @@ import morseCoder from './morse-coder'
 import nook from './nook'
 import priceIzDavnine from './price-iz-davnine'
 import qrCodeGenerator from './qr-code-generator'
+import toolbox from './toolbox'
 
 /** Every project, newest release first. Projects released the same day keep the order listed here. */
 export const projects: Project[] = [
+  toolbox,
   qrCodeGenerator,
   morseCoder,
   dosecue,

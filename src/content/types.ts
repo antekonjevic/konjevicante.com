@@ -15,6 +15,7 @@ export type StageKey =
   | 'private'
   | 'live'
   | 'app_store'
+  | 'app_coming_soon'
 
 export interface Screenshot {
   /** Path under public/, e.g. /projects/dosecue/dashboard-light.jpg */
@@ -26,6 +27,18 @@ export interface Screenshot {
   alt: Localized
   /** Pixel art is scaled without smoothing. */
   pixelated?: boolean
+}
+
+/** One piece of a project that is split over several repositories, some of them private. */
+export interface ProjectPart {
+  name: Localized
+  /** One or two sentences on what this part does. */
+  summary: Localized
+  /** Repository name under github.com/<github_user>, or null if the code isn't public. */
+  repo: string | null
+  /** The license of a public part, e.g. "AGPL-3.0". */
+  license?: string
+  stack: string[]
 }
 
 export interface Project {
@@ -54,6 +67,11 @@ export interface Project {
   description: Localized<string[]>
   /** Short highlights, shown as a list on the project page. */
   points: Localized<string[]>
+  /**
+   * For a project split over several repositories: each part with its own repository or none.
+   * Replaces `repo` in the page header and the Stack section with a Parts section.
+   */
+  parts?: ProjectPart[]
   screenshots?: Screenshot[]
   /** Image for the overview; defaults to the first screenshot. Without either, a placeholder shows. */
   cover?: Screenshot

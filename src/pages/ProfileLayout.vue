@@ -42,7 +42,7 @@ const label = (url: string) => url.replace(/^https:\/\/(www\.)?/, '')
       :class="{ 'is-current': route.meta.view === 'projects' }"
       :aria-current="route.meta.view === 'projects' ? 'page' : undefined"
     >
-      {{ t.hobbyProjects }} <span class="count">{{ projects.length }}</span>
+      {{ t.personalProjects }} <span class="count">{{ projects.length }}</span>
       <span v-if="route.meta.view === 'projects'" class="tab-indicator" aria-hidden="true"></span>
     </RouterLink>
   </nav>

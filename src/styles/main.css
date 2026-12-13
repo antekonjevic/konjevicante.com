@@ -79,11 +79,15 @@
 html {
   font-size: 16px;
   background: var(--bg);
+  /* Set here too so the browser gives this value to the window, and body's own clip below applies to body. */
+  overflow-x: clip;
 }
 
 body {
   position: relative;
   isolation: isolate;
+  /* The glow below reaches past both sides of the page: clip it here, so the page doesn't get wider than the screen. */
+  overflow-x: clip;
   min-height: 100vh;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.9375rem;
@@ -392,7 +396,7 @@ a.chip:hover {
   stroke-linejoin: round;
 }
 
-/* ---------- Experience / Hobby projects switch ---------- */
+/* ---------- Experience / Personal projects switch ---------- */
 
 .views {
   display: flex;
@@ -1073,6 +1077,68 @@ a.chip:hover {
   transform: rotate(45deg);
 }
 
+/* ---------- Project parts (a project split over several repositories) ---------- */
+
+#parts {
+  scroll-margin-top: 1rem;
+}
+
+.parts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 0.85rem;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+}
+
+.part-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.part-head h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.part-access {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.part-access.is-open {
+  color: var(--done);
+}
+
+.part-access.is-closed {
+  color: var(--faint);
+}
+
+.part-summary {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.part-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-top: auto;
+  padding-top: 0.2rem;
+  font-size: 0.875rem;
+}
+
 /* ---------- Gallery ---------- */
 
 .gallery {
@@ -1080,6 +1146,8 @@ a.chip:hover {
 }
 
 .gallery-item {
+  /* Keeps the hidden "Enlarge" label inside the button, so it can't escape the scrolling row. */
+  position: relative;
   display: block;
   padding: 0;
   border-radius: 16px;
@@ -1376,8 +1444,9 @@ footer {
 
   .role-when {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.5rem;
+    gap: 0 0.5rem;
   }
 
   .role-duration::before {

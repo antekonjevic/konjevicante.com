@@ -14,7 +14,7 @@ export const createApp = ViteSSG(
     scrollBehavior(to, from, savedPosition) {
       if (savedPosition) return savedPosition
       if (to.hash) return { el: to.hash, top: HEADER_OFFSET }
-      // Switching between Experience and Hobby projects: stay put, unless the switch
+      // Switching between Experience and Personal projects: stay put, unless the switch
       // has scrolled out of view.
       if (to.meta.view && from.meta.view) {
         const views = document.getElementById('views')

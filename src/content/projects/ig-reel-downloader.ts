@@ -45,4 +45,14 @@ export default {
       "Nije u Chrome Web Storeu; instalira se iz izvornog koda",
     ],
   },
+  cover: {
+    src: "/projects/ig-reel-downloader/cover-light.jpg",
+    srcDark: "/projects/ig-reel-downloader/cover-dark.jpg",
+    width: 1600,
+    height: 1000,
+    alt: {
+      en: "The extension's icon: a white download arrow on a purple tile",
+      hr: "Ikona proširenja: bijela strelica za preuzimanje na ljubičastoj podlozi",
+    },
+  },
 } satisfies Project

@@ -50,7 +50,7 @@ const cover = (p: Project) => p.cover ?? p.screenshots?.[0]
 
 <template>
   <section class="view" aria-labelledby="projects-heading">
-    <h2 id="projects-heading" class="visually-hidden">{{ t.hobbyProjects }}</h2>
+    <h2 id="projects-heading" class="visually-hidden">{{ t.personalProjects }}</h2>
     <p class="section-intro">{{ t.projectsIntro }}</p>
 
     <div class="filters">

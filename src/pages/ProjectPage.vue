@@ -5,6 +5,7 @@ import { findProject, projects } from '../content/projects'
 import { useLang } from '../composables/useLang'
 import { usePageHead } from '../composables/usePageHead'
 import NotFoundContent from '../components/NotFoundContent.vue'
+import ProjectParts from '../components/ProjectParts.vue'
 import RepoMeta from '../components/RepoMeta.vue'
 import ScreenshotGallery from '../components/ScreenshotGallery.vue'
 import StackList from '../components/StackList.vue'
@@ -32,7 +33,7 @@ usePageHead({
 <template>
   <main v-if="project" class="project-page">
     <RouterLink class="back-link" :to="localePath('/projects/')">
-      <span class="arrow" aria-hidden="true">←</span> {{ t.hobbyProjects }}
+      <span class="arrow" aria-hidden="true">←</span> {{ t.personalProjects }}
     </RouterLink>
 
     <header class="project-header">
@@ -65,7 +66,12 @@ usePageHead({
       </ul>
     </section>
 
-    <section class="project-section" aria-labelledby="stack">
+    <section v-if="project.parts?.length" id="parts" class="project-section" aria-labelledby="parts-heading">
+      <h2 id="parts-heading" class="section-heading">{{ t.parts }}</h2>
+      <ProjectParts :parts="project.parts" />
+    </section>
+
+    <section v-else class="project-section" aria-labelledby="stack">
       <h2 id="stack" class="section-heading">{{ t.stack }}</h2>
       <StackList :items="project.stack" />
     </section>

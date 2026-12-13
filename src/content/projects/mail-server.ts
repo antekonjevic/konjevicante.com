@@ -46,4 +46,14 @@ export default {
       "Testirano od početka do kraja u lokalnom kontejneru",
     ],
   },
+  cover: {
+    src: "/projects/mail-server/cover-light.jpg",
+    srcDark: "/projects/mail-server/cover-dark.jpg",
+    width: 1600,
+    height: 1000,
+    alt: {
+      en: "An envelope icon on a blue tile",
+      hr: "Ikona omotnice na plavoj podlozi",
+    },
+  },
 } satisfies Project

@@ -1,10 +1,12 @@
 import type { Project } from '../types'
 import aChatRoom from './a-chat-room'
+import bringYourOwnMenu from './bring-your-own-menu'
 import cleanBlackjack from './clean-blackjack'
 import dff from './dff'
 import dosecue from './dosecue'
 import flatline from './flatline'
 import igReelDownloader from './ig-reel-downloader'
+import localLedger from './local-ledger'
 import mailServer from './mail-server'
 import mockframe from './mockframe'
 import morseCoder from './morse-coder'
@@ -15,6 +17,8 @@ import toolbox from './toolbox'
 
 /** Every project, newest release first. Projects released the same day keep the order listed here. */
 export const projects: Project[] = [
+  bringYourOwnMenu,
+  localLedger,
   toolbox,
   qrCodeGenerator,
   morseCoder,

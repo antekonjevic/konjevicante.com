@@ -11,7 +11,7 @@ export default {
   status: "development",
   stage: "app_coming_soon",
   repo: null,
-  updated: "2026-12-13",
+  updated: "2026-12-14",
   live: {
     url: "https://achatroom.interesting-projects.com",
     label: { en: "Website", hr: "Web stranica" },
@@ -24,21 +24,21 @@ export default {
     hr: "Upoznate se, razgovarate u sobi i sve nestane: privatna iPhone aplikacija za dopisivanje s ljudima koje ste upoznali uživo.",
   },
   summary: {
-    en: "A private iPhone messenger for two people who have met in person. They pair by scanning each other's QR codes; a room lasts until one of them leaves or an hour passes, and then every message is gone from both phones and from the server. The relay and the protocol are open source, and the app is coming to the App Store.",
-    hr: "Privatna iPhone aplikacija za dopisivanje dvoje ljudi koji su se upoznali uživo. Povezuju se skeniranjem QR kodova, a soba traje dok je jedno od njih ne napusti ili najviše sat vremena. Nakon toga sve poruke nestaju s oba mobitela i s poslužitelja. Relay i protokol su otvorenog koda, a aplikacija uskoro stiže na App Store.",
+    en: "A private iPhone messenger for two people who have met in person. They pair by scanning each other's QR codes; a room lasts until one of them leaves or an hour passes, and then every message is gone from both phones and from the server. The protocol, the relay and the service that handles reports are open source, and the app is coming to the App Store.",
+    hr: "Privatna iPhone aplikacija za dopisivanje dvoje ljudi koji su se upoznali uživo. Povezuju se skeniranjem QR kodova, a soba traje dok je jedno od njih ne napusti ili najviše sat vremena. Nakon toga sve poruke nestaju s oba mobitela i s poslužitelja. Protokol, relay i servis za prijave su otvorenog koda, a aplikacija uskoro stiže na App Store.",
   },
   description: {
     en: [
       "Most messengers keep everything: every contact, every message, often a copy on someone else's server. A Chat Room is built to keep nothing. There's no account, phone number or username, and no way to look anyone up. The only way to add someone is to meet them and scan each other's QR codes.",
       "After that, either of you can ask the other to meet. The room stays open until one of you leaves, or for an hour at most. Then every message is gone, from both phones and from the server, which only ever passed along encrypted data it couldn't read.",
       "What the app leaves out is the point: no groups, photos, backups, second devices, read receipts or analytics, because each of them would mean keeping something. What it adds is control: a Face ID lock, a panic wipe that erases everything, and a way to forget, block or report a contact.",
-      "The project has four parts. The protocol and the relay are open source, so anyone can read how a room works, run their own relay, or rebuild a release and check that it matches. The iPhone app is closed source and will be a paid app on the App Store, and the service that handles reports stays private. Nobody outside the project has reviewed the protocol or audited the code yet.",
+      "The project has four parts. The protocol, the relay and the service that handles reports are open source, so anyone can read how a room works and what happens to a report, run their own relay, or rebuild a release and check that it matches. The iPhone app is closed source and will be a paid app on the App Store. Nobody outside the project has reviewed the protocol or audited the code yet.",
     ],
     hr: [
       "Većina aplikacija za dopisivanje čuva sve: kontakte, poruke, često i kopiju na tuđem poslužitelju. A Chat Room napravljen je tako da ne čuva ništa. Nema računa, broja mobitela ni korisničkog imena, a nikoga nije moguće pronaći pretragom. Nekoga možete dodati samo tako da se nađete uživo i skenirate QR kodove jedno drugome.",
       "Nakon toga bilo tko od vas može pozvati drugoga u sobu. Soba ostaje otvorena dok je jedno od vas ne napusti, a najdulje sat vremena. Tada sve poruke nestaju, s oba mobitela i s poslužitelja, koji je ionako samo prosljeđivao šifrirane podatke koje ne može pročitati.",
       "Aplikacija namjerno nema grupa, fotografija, sigurnosnih kopija, drugih uređaja, potvrda čitanja ni analitike, jer bi svaka od tih stvari značila da se nešto čuva. Ono što ima služi tome da vi imate kontrolu: zaključavanje Face ID-jem, brzo brisanje svega i mogućnost da kontakt zaboravite, blokirate ili prijavite.",
-      "Projekt se sastoji od četiri dijela. Protokol i relay su otvorenog koda, pa svatko može provjeriti kako soba radi, pokrenuti vlastiti relay ili sam izgraditi izdanje i provjeriti podudara li se s objavljenim. iPhone aplikacija je zatvorenog koda i bit će dostupna na App Storeu uz plaćanje, a servis za prijave ostaje privatan. Protokol zasad nitko izvan projekta nije pregledao, a ni kod nije prošao vanjsku reviziju.",
+      "Projekt se sastoji od četiri dijela. Protokol, relay i servis za prijave su otvorenog koda, pa svatko može provjeriti kako soba radi i što se događa s prijavom, pokrenuti vlastiti relay ili sam izgraditi izdanje i provjeriti podudara li se s objavljenim. iPhone aplikacija je zatvorenog koda i bit će dostupna na App Storeu uz plaćanje. Protokol zasad nitko izvan projekta nije pregledao, a ni kod nije prošao vanjsku reviziju.",
     ],
   },
   points: {
@@ -70,8 +70,8 @@ export default {
     {
       name: { en: "Relay and protocol", hr: "Relay i protokol" },
       summary: {
-        en: "The ACR1 protocol with its threat model, test vectors and reference implementations in Python and Go, and the relay: a Go server that forwards encrypted messages, keeps everything in memory and is released as 1.0.0.",
-        hr: "Protokol ACR1 s modelom prijetnji, testnim vektorima i referentnim implementacijama u Pythonu i Go-u te relay: poslužitelj u Go-u koji prosljeđuje šifrirane poruke, sve drži u memoriji i objavljen je kao verzija 1.0.0.",
+        en: "The ACR1 protocol with its threat model, test vectors and reference implementations in Python and Go, and the relay: a Go server that forwards encrypted messages, keeps everything in memory and is released as 1.0.1.",
+        hr: "Protokol ACR1 s modelom prijetnji, testnim vektorima i referentnim implementacijama u Pythonu i Go-u te relay: poslužitelj u Go-u koji prosljeđuje šifrirane poruke, sve drži u memoriji i objavljen je kao verzija 1.0.1.",
       },
       repo: "achatroom-server",
       license: "AGPL-3.0, spec CC BY 4.0",
@@ -89,11 +89,12 @@ export default {
     {
       name: { en: "Safety service", hr: "Servis za prijave" },
       summary: {
-        en: "Receives reports, stores them sealed and deletes them after 90 days, along with the tools for handling them. Kept private.",
-        hr: "Prima prijave, sprema ih zapečaćene i briše nakon 90 dana, zajedno s alatima za njihovu obradu. Ostaje privatan.",
+        en: "Receives reports, stores them sealed so that only the moderator can open them, and deletes them after 90 days. It also serves a signed ban list. The moderator's tools for reading reports and signing the list run on their own machine, and the keys never go to a server. Released as 1.0.0.",
+        hr: "Prima prijave, sprema ih zapečaćene tako da ih može otvoriti samo moderator i briše ih nakon 90 dana. Uz to poslužuje potpisani popis zabrana. Moderatorovi alati za čitanje prijava i potpisivanje popisa rade na njegovom vlastitom računalu, a ključevi nikad ne idu na poslužitelj. Objavljen je kao verzija 1.0.0.",
       },
-      repo: null,
-      stack: ["Go"],
+      repo: "achatroom-safety",
+      license: "AGPL-3.0",
+      stack: ["Go", "Docker"],
     },
   ],
   cover: {

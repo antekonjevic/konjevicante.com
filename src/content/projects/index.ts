@@ -1,6 +1,7 @@
 import type { Project } from '../types'
 import aChatRoom from './a-chat-room'
 import bringYourOwnMenu from './bring-your-own-menu'
+import cipher from './cipher'
 import cleanBlackjack from './clean-blackjack'
 import dff from './dff'
 import dosecue from './dosecue'
@@ -17,6 +18,7 @@ import toolbox from './toolbox'
 
 /** Every project, newest release first. Projects released the same day keep the order listed here. */
 export const projects: Project[] = [
+  cipher,
   bringYourOwnMenu,
   localLedger,
   toolbox,

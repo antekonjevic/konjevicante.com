@@ -11,7 +11,7 @@ export default {
   status: "development",
   stage: "live",
   repo: null,
-  updated: "2026-12-09",
+  updated: "2026-12-22",
   live: {
     url: "https://tales-from-long-ago.konjevicante.com/",
     label: { en: "Play in the browser", hr: "Igraj u pregledniku" },

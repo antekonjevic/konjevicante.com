@@ -84,7 +84,7 @@ export default {
         hr: "Kako soba radi, što poslužitelj vidi i čuva, procjena sigurnosti te politika privatnosti i uvjeti korištenja. Statične stranice bez kolačića i analitike.",
       },
       repo: "achatroom-website",
-      stack: ["Eleventy", "Nunjucks", "GitHub Pages"],
+      stack: ["Eleventy", "Nunjucks"],
     },
     {
       name: { en: "Safety service", hr: "Servis za prijave" },

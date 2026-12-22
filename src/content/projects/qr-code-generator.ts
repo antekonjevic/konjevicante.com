@@ -8,7 +8,7 @@ export default {
   repo: "browser-qr-code-generator",
   updated: "2026-12-06",
   live: {
-    url: "https://antekonjevic.github.io/browser-qr-code-generator/",
+    url: "https://qr-code-generator.konjevicante.com",
     label: { en: "Open in the browser", hr: "Otvori u pregledniku" },
   },
   released: "2026-12-06",
@@ -25,12 +25,12 @@ export default {
   description: {
     en: [
       "Most QR code sites hide the download behind an account, put a tracking redirect in the code, and let it expire when you stop paying. QR Code Generator does the whole job in the browser: the content is encoded straight into the image, so the codes never expire, and nothing you type or upload is sent anywhere. The test suite fails if the page makes a single request to another origin.",
-      "It covers the usual content types, from URLs and Wi-Fi to vCards, calendar events and crypto addresses, with gradients, custom eye colors, a choice of body and eye shapes, and a built-in or uploaded logo. Codes download as PNG, SVG, PDF, JPG or WEBP, and designs can be saved in the browser or exported as JSON. It's a Vue 3 app on qr-code-styling, built with Vite and deployed to GitHub Pages by GitHub Actions.",
+      "It covers the usual content types, from URLs and Wi-Fi to vCards, calendar events and crypto addresses, with gradients, custom eye colors, a choice of body and eye shapes, and a built-in or uploaded logo. Codes download as PNG, SVG, PDF, JPG or WEBP, and designs can be saved in the browser or exported as JSON. It's a Vue 3 app on qr-code-styling, built with Vite and deployed by GitHub Actions.",
       "Every push runs an end-to-end test in headless Chrome that downloads a code for each content type, template, shape and logo preset, then decodes every image with two independent QR readers and checks it matches the input exactly.",
     ],
     hr: [
       "Većina stranica za QR kodove skriva preuzimanje iza računa, u kod ugrađuje preusmjeravanje radi praćenja i gasi ga kad prestanete plaćati. QR Code Generator cijeli posao obavlja u pregledniku: sadržaj se zapisuje izravno u sliku, pa kodovi nikad ne istječu, a ništa što upišete ili učitate ne šalje se nikamo. Testovi padaju ako stranica pošalje i jedan zahtjev prema drugoj domeni.",
-      "Pokriva uobičajene vrste sadržaja, od URL-ova i Wi-Fija do vCard kontakata, kalendarskih događaja i kripto adresa, uz gradijente, prilagođene boje očiju, izbor oblika tijela i očiju te ugrađeni ili učitani logotip. Kodovi se preuzimaju kao PNG, SVG, PDF, JPG ili WEBP, a dizajni se mogu spremiti u pregledniku ili izvesti kao JSON. Riječ je o Vue 3 aplikaciji na qr-code-stylingu, izgrađenoj Viteom i objavljenoj na GitHub Pages preko GitHub Actionsa.",
+      "Pokriva uobičajene vrste sadržaja, od URL-ova i Wi-Fija do vCard kontakata, kalendarskih događaja i kripto adresa, uz gradijente, prilagođene boje očiju, izbor oblika tijela i očiju te ugrađeni ili učitani logotip. Kodovi se preuzimaju kao PNG, SVG, PDF, JPG ili WEBP, a dizajni se mogu spremiti u pregledniku ili izvesti kao JSON. Riječ je o Vue 3 aplikaciji na qr-code-stylingu, izgrađenoj Viteom i objavljenoj preko GitHub Actionsa.",
       "Svaki push pokreće end-to-end test u headless Chromeu koji preuzme kod za svaku vrstu sadržaja, predložak, oblik i logotip, zatim svaku sliku dekodira dvama neovisnim QR čitačima i provjerava da točno odgovara unosu.",
     ],
   },

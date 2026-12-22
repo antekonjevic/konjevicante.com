@@ -9,7 +9,7 @@ export default {
   repo: "browser-morse-coder",
   updated: "2026-12-05",
   live: {
-    url: "https://antekonjevic.github.io/browser-morse-coder/",
+    url: "https://morse-coder.konjevicante.com",
     label: { en: "Open in the browser", hr: "Otvori u pregledniku" },
   },
   released: "2026-12-05",
@@ -38,13 +38,13 @@ export default {
       "A short press is a dot and a long press a dash; pauses of 3 and 7 dot-lengths end letters and words",
       "A speed setting in words per minute sets every timing threshold",
       "A 600 Hz sidetone through Web Audio while the key is down",
-      "SVG tree, unit tests with Vitest, and a static build deployed to GitHub Pages by GitHub Actions",
+      "SVG tree, unit tests with Vitest, and a static build deployed by GitHub Actions",
     ],
     hr: [
       "Kratki pritisak je točka, a dugi crta; stanke od 3 i 7 duljina točke završavaju slova i riječi",
       "Brzina u riječima u minuti određuje sve vremenske pragove",
       "Ton od 600 Hz preko Web Audija dok je tipka pritisnuta",
-      "SVG stablo, unit testovi s Vitestom i statički build koji GitHub Actions objavljuje na GitHub Pages",
+      "SVG stablo, unit testovi s Vitestom i statički build koji objavljuje GitHub Actions",
     ],
   },
   screenshots: [

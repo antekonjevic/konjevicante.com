@@ -1,6 +1,6 @@
 import type { Localized, Project, Screenshot } from '../types'
 
-/** Local Ledger's screenshots are 1600 × 1000, taken from the live alpha on 2026-12-13 with made-up sample data. */
+/** Local Ledger's screenshots are 1600 × 1000, taken from the live app on 2026-12-13 with made-up sample data. */
 function shot(name: string, alt: Localized): Screenshot {
   return { src: `/projects/local-ledger/${name}.jpg`, width: 1600, height: 1000, alt }
 }
@@ -8,7 +8,7 @@ function shot(name: string, alt: Localized): Screenshot {
 export default {
   slug: "local-ledger",
   name: "Local Ledger",
-  status: "development",
+  status: "completed",
   stage: "live",
   repo: "browser-local-ledger",
   updated: "2026-12-13",
@@ -20,12 +20,12 @@ export default {
   tech: "JavaScript",
   stack: ["Vue 3", "Vite", "Tailwind CSS", "IndexedDB", "Workbox", "Vitest", "GitHub Actions"],
   tagline: {
-    en: "A simple income and expense tracker that keeps everything in your browser and works offline; an alpha for now.",
-    hr: "Jednostavna evidencija prihoda i troškova koja sve čuva u pregledniku i radi bez mreže. Zasad u alfa verziji.",
+    en: "A simple income and expense tracker that keeps everything in your browser and works offline.",
+    hr: "Jednostavna evidencija prihoda i troškova koja sve čuva u pregledniku i radi bez mreže.",
   },
   summary: {
-    en: "A small app for keeping track of income and expenses. It runs in the browser, installs like an app and works offline, and nothing you enter ever leaves the device. It's released as an alpha and still in development.",
-    hr: "Mala aplikacija za praćenje prihoda i troškova. Radi u pregledniku, instalira se kao aplikacija i radi bez mreže, a ništa što unesete ne odlazi s uređaja. Objavljena je kao alfa verzija i još je u razvoju.",
+    en: "A small app for keeping track of income and expenses. It runs in the browser, installs like an app and works offline, and nothing you enter ever leaves the device.",
+    hr: "Mala aplikacija za praćenje prihoda i troškova. Radi u pregledniku, instalira se kao aplikacija i radi bez mreže, a ništa što unesete ne odlazi s uređaja.",
   },
   description: {
     en: [

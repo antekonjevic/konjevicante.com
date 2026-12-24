@@ -1,6 +1,6 @@
 import type { Localized, Project, Screenshot } from '../types'
 
-/** Bring Your Own Menu's screenshots are 1600 × 1000, taken from the live alpha: the demo menus and the editor on 2026-12-13, the export screen on 2026-12-22. */
+/** Bring Your Own Menu's screenshots are 1600 × 1000, taken from the live app: the demo menus and the editor on 2026-12-13, the export screen on 2026-12-22. */
 function shot(name: string, alt: Localized): Screenshot {
   return { src: `/projects/bring-your-own-menu/${name}.jpg`, width: 1600, height: 1000, alt }
 }
@@ -8,7 +8,7 @@ function shot(name: string, alt: Localized): Screenshot {
 export default {
   slug: "bring-your-own-menu",
   name: "Bring Your Own Menu",
-  status: "development",
+  status: "completed",
   stage: "live",
   repo: "bring-your-own-menu",
   updated: "2026-12-22",
@@ -20,12 +20,12 @@ export default {
   tech: "TypeScript",
   stack: ["Vue 3", "TypeScript", "Vite", "Zod", "Vitest", "Playwright", "GitHub Actions"],
   tagline: {
-    en: "A free QR menu website for a bar or restaurant, built in a browser editor and hosted wherever the owner likes; an alpha for now.",
-    hr: "Besplatna QR stranica s jelovnikom za kafić ili restoran, složena u editoru u pregledniku i postavljena gdje god vlasnik želi. Zasad u alfa verziji.",
+    en: "A free QR menu website for a bar or restaurant, built in a browser editor and hosted wherever the owner likes.",
+    hr: "Besplatna QR stranica s jelovnikom za kafić ili restoran, složena u editoru u pregledniku i postavljena gdje god vlasnik želi.",
   },
   summary: {
-    en: "A free QR menu website for one bar or restaurant. The owner builds the menu in a browser editor and exports it as a finished website to upload to any web hosting: no service in between, no monthly fee, and the content, the hosting and the domain stay theirs. It's released as an alpha and still in development.",
-    hr: "Besplatna QR stranica s jelovnikom za jedan kafić ili restoran. Vlasnik složi jelovnik u editoru u pregledniku i izveze ga kao gotovu web-stranicu koju postavi na bilo koji hosting: bez posrednika i mjesečne pretplate, a sadržaj, hosting i domena ostaju njegovi. Objavljeno je kao alfa verzija i još je u razvoju.",
+    en: "A free QR menu website for one bar or restaurant. The owner builds the menu in a browser editor and exports it as a finished website to upload to any web hosting: no service in between, no monthly fee, and the content, the hosting and the domain stay theirs.",
+    hr: "Besplatna QR stranica s jelovnikom za jedan kafić ili restoran. Vlasnik složi jelovnik u editoru u pregledniku i izveze ga kao gotovu web-stranicu koju postavi na bilo koji hosting: bez posrednika i mjesečne pretplate, a sadržaj, hosting i domena ostaju njegovi.",
   },
   description: {
     en: [

@@ -3,8 +3,8 @@ import type { Project } from '../types'
 export default {
   slug: "mail-server",
   name: "Self-hosted mail server",
-  status: "development",
-  stage: "active",
+  status: "completed",
+  stage: "on_github",
   repo: "tools-mail-server",
   updated: "2026-11-25",
   released: "2026-11-25",
